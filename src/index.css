@@ -1,0 +1,275 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-arctic-powder: #F1F6F4;
+  --color-brand-mystic-mint: #09E8E2;
+  --color-brand-forsythia: #FFC801;
+  --color-brand-deep-saffron: #FF9932;
+  --color-brand-nocturnal-expedition: #114C5A;
+  --color-brand-oceanic-noir: #172B36;
+
+  --font-sans: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  --animate-fade-in: fadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  --animate-fade-in-up: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  --animate-pulse-glow: pulseGlow 2s ease-in-out infinite;
+  --animate-slow-drift: slowDrift 20s ease-in-out infinite;
+  --animate-radial-pulse: radialPulse 8s ease-in-out infinite;
+
+  @keyframes fadeIn {
+    0% { opacity: 0; }
+    100% { opacity: 1; }
+  }
+  @keyframes fadeInUp {
+    0% { opacity: 0; transform: translateY(20px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes pulseGlow {
+    0%, 100% { opacity: 0.4; transform: scale(1); }
+    50% { opacity: 0.8; transform: scale(1.05); }
+  }
+  @keyframes slowDrift {
+    0%, 100% { transform: translate(0px, 0px) scale(1); }
+    33% { transform: translate(30px, -50px) scale(1.1); }
+    66% { transform: translate(-20px, 20px) scale(0.95); }
+  }
+  @keyframes radialPulse {
+    0%, 100% { opacity: 0.15; transform: scale(1); }
+    50% { opacity: 0.3; transform: scale(1.15); }
+  }
+}
+
+@utility glass-panel {
+  background: rgba(17, 76, 90, 0.2); /* Translucent Nocturnal Expedition */
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(241, 246, 244, 0.08); /* Arctic Powder border */
+}
+
+@utility glass-panel-glow {
+  box-shadow: 0 8px 32px 0 rgba(9, 232, 226, 0.05);
+}
+
+@utility glass-nav {
+  background: rgba(23, 43, 54, 0.6); /* Translucent Oceanic Noir */
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(241, 246, 244, 0.05);
+}
+
+@utility grid-bg {
+  background-size: 50px 50px;
+  background-image: 
+    linear-gradient(to right, rgba(241, 246, 244, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(241, 246, 244, 0.03) 1px, transparent 1px);
+  background-position: center top;
+}
+
+@utility radial-glow-mint {
+  background: radial-gradient(circle, rgba(9, 232, 226, 0.15) 0%, rgba(9, 232, 226, 0) 70%);
+}
+
+@utility radial-glow-gold {
+  background: radial-gradient(circle, rgba(255, 200, 1, 0.1) 0%, rgba(255, 200, 1, 0) 70%);
+}
+
+@utility radial-glow-saffron {
+  background: radial-gradient(circle, rgba(255, 153, 50, 0.1) 0%, rgba(255, 153, 50, 0) 70%);
+}
+
+@utility radial-glow-teal {
+  background: radial-gradient(circle, rgba(17, 76, 90, 0.4) 0%, rgba(17, 76, 90, 0) 70%);
+}
+
+@utility hover-glow {
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  &:hover {
+    box-shadow: 0 0 25px rgba(255, 200, 1, 0.3);
+    border-color: rgba(255, 200, 1, 0.6);
+    transform: translateY(-2px);
+  }
+}
+
+@utility hover-glow-mint {
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  &:hover {
+    box-shadow: 0 0 25px rgba(9, 232, 226, 0.3);
+    border-color: rgba(9, 232, 226, 0.6);
+    transform: translateY(-2px);
+  }
+}
+
+@utility dashboard-layer {
+  transition: transform 0.2s cubic-bezier(0.25, 1, 0.5, 1);
+  will-change: transform;
+}
+
+@utility animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+@utility animate-float-delayed {
+  animation: float 8s ease-in-out infinite;
+  animation-delay: 2s;
+}
+
+@utility animate-float-slow {
+  animation: float 10s ease-in-out infinite;
+  animation-delay: 4s;
+}
+
+@utility animate-orbit {
+  animation: orbit 12s linear infinite;
+}
+
+@utility animate-draw-line {
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  animation: drawLine 3s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@utility animate-dash-flow {
+  stroke-dasharray: 10, 10;
+  animation: dash 2s linear infinite;
+}
+
+/* 1. Bento Card Spotlight follow utility */
+@utility bento-spotlight {
+  position: relative;
+  &::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    background: radial-gradient(
+      180px circle at var(--mouse-x, 0px) var(--mouse-y, 0px),
+      rgba(9, 232, 226, 0.12),
+      transparent 80%
+    );
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 1;
+    pointer-events: none;
+  }
+  &:hover::before {
+    opacity: 1;
+  }
+}
+
+/* 2. Slow Shimmer Glass Reflection utility */
+@utility animate-shimmer {
+  position: relative;
+  overflow: hidden;
+  &::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(
+      to right,
+      transparent,
+      rgba(241, 246, 244, 0.02) 30%,
+      rgba(241, 246, 244, 0.08) 50%,
+      rgba(241, 246, 244, 0.02) 70%,
+      transparent
+    );
+    transform: translateX(-100%) rotate(30deg);
+    animation: shimmer 16s cubic-bezier(0.25, 1, 0.5, 1) infinite;
+    pointer-events: none;
+  }
+}
+
+/* 3. Slow rotating gradient border for the recommended Growth plan */
+@utility animated-gradient-border {
+  position: relative;
+  border: 1px solid transparent;
+  background-clip: padding-box, border-box;
+  background-origin: padding-box, border-box;
+  background-image: 
+    linear-gradient(to right, rgba(17, 76, 90, 0.25), rgba(17, 76, 90, 0.25)),
+    linear-gradient(90deg, #FFC801, #FF9932, #09E8E2, #FFC801);
+  background-size: auto, 300% 300%;
+  animation: rotate-gradient 8s ease infinite;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(0.5deg);
+  }
+}
+
+@keyframes orbit {
+  0% {
+    transform: rotate(0deg) translateX(15px) rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg) translateX(15px) rotate(-360deg);
+  }
+}
+
+@keyframes drawLine {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes dash {
+  to {
+    stroke-dashoffset: -40;
+  }
+}
+
+@keyframes shimmer {
+  0% { transform: translateX(-100%) rotate(30deg); }
+  100% { transform: translateX(200%) rotate(30deg); }
+}
+
+@keyframes rotate-gradient {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+  
+  body {
+    background-color: #172B36; /* Oceanic Noir */
+    color: #F1F6F4; /* Arctic Powder */
+    font-family: 'Inter', sans-serif;
+  }
+
+  /* Custom premium focus state */
+  :focus-visible {
+    outline: 2px solid #FFC801; /* Forsythia */
+    outline-offset: 4px;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #172B36;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #114C5A; /* Nocturnal Expedition */
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #09E8E2; /* Mystic Mint */
+}
